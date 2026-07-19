@@ -1,0 +1,9 @@
+@echo off
+echo Restarting Order Service...
+echo Stopping current order service...
+taskkill /F /PID 19944 2>nul
+timeout /t 3 >nul
+echo Starting Order Service...
+cd order-service
+java -jar target\order-service-1.0-SNAPSHOT.jar
+pause

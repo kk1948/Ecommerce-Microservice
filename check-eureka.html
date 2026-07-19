@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Eureka Server</title>
+</head>
+<body>
+    <h1>Checking Eureka Server</h1>
+    <button onclick="checkEureka()">Check Eureka</button>
+    <div id="result"></div>
+
+    <script>
+        async function checkEureka() {
+            try {
+                const response = await fetch('http://localhost:8761/eureka/apps');
+                const data = await response.text();
+                document.getElementById('result').innerHTML = '<h3>Eureka Server Response:</h3><pre>' + data + '</pre>';
+            } catch (error) {
+                document.getElementById('result').innerHTML = '<h3>Eureka Server Error:</h3><pre>' + error.message + '</pre>';
+            }
+        }
+    </script>
+</body>
+</html>

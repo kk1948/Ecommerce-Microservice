@@ -1,0 +1,9 @@
+@echo off
+echo Starting Eureka Server on port 8761...
+cd discovery-server
+echo Checking if Java is available...
+java -version
+echo.
+echo Starting Eureka Server...
+java -cp "target\classes;target\dependency\*" com.kishan.discoveryserver.DiscoveryServerApplication
+pause
